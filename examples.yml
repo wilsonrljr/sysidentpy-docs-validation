@@ -1,0 +1,285 @@
+version: 1
+canonical_language: en
+
+profiles:
+  smoke:
+    allow_requires: []
+  full:
+    allow_requires:
+      - network
+      - slow
+      - torch
+      - catboost
+
+lint:
+  allow_version_pins:
+    - docs/en/book/10-Case-Studies.md
+    - docs/en/user-guide/tutorials/coupled-eletric-device.md
+    - docs/en/user-guide/tutorials/m4-benchmark.md
+    - docs/en/user-guide/tutorials/modeling-a-magneto-rheological-damper-device.md
+    - docs/en/user-guide/tutorials/silver-box-system.md
+    - docs/en/user-guide/tutorials/wiener-hammerstein-system.md
+    - docs/pt/user-guide/tutorials/coupled-eletric-device.md
+    - docs/pt/user-guide/tutorials/m4-benchmark.md
+    - docs/pt/user-guide/tutorials/modeling-a-magneto-rheological-damper-device.md
+    - docs/pt/user-guide/tutorials/silver-box-system.md
+    - docs/pt/user-guide/tutorials/wiener-hammerstein-system.md
+
+pages:
+  docs/en/book/1-Introduction.md:
+    status: execute
+    profile: full
+    expected_python_blocks: 1
+
+  docs/en/book/2-NARMAX-Model-Representation.md:
+    status: legacy
+    expected_python_blocks: 38
+    reason: "Book chapter snippets are tracked by inventory and will be converted incrementally."
+
+  docs/en/book/3-Parameter-Estimation.md:
+    status: legacy
+    expected_python_blocks: 14
+    reason: "Book chapter snippets are tracked by inventory and will be converted incrementally."
+
+  docs/en/book/4-Model-Structure-Selection.md:
+    status: legacy
+    expected_python_blocks: 24
+    reason: "Book chapter snippets are tracked by inventory and will be converted incrementally."
+
+  docs/en/book/5-Multiobjective-Parameter-Estimation.md:
+    status: legacy
+    expected_python_blocks: 39
+    reason: "Book chapter snippets are tracked by inventory and will be converted incrementally."
+
+  docs/en/book/8-Severely-Nonlinear-System-Identification.md:
+    status: legacy
+    expected_python_blocks: 1
+    reason: "Book chapter snippets are tracked by inventory and will be converted incrementally."
+
+  docs/en/book/9-Validation.md:
+    status: legacy
+    expected_python_blocks: 13
+    reason: "Book chapter snippets are tracked by inventory and will be converted incrementally."
+
+  docs/en/book/10-Case-Studies.md:
+    status: legacy
+    expected_python_blocks: 67
+    reason: "Book chapter snippets are tracked by inventory and will be converted incrementally."
+
+  docs/en/getting-started/quickstart-guide.md:
+    status: execute
+    profile: smoke
+    timeout: 60
+    expected_python_blocks: 24
+    python_blocks: [1, 2, 3, 4, 5, 6, 7]
+    assertions:
+      - type: less_than
+        target: rrse
+        value: 0.01
+      - type: shape_equal
+        left: yhat
+        right: y_valid
+      - type: len_ge
+        target: r
+        value: 3
+
+  docs/en/user-guide/how-to/array-api-benchmark.md:
+    status: legacy
+    expected_python_blocks: 3
+    reason: "Benchmark snippets are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/how-to/array-api-dispatch.md:
+    status: legacy
+    expected_python_blocks: 20
+    reason: "Narrative snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/how-to/create-a-narx-neural-network.md:
+    status: legacy
+    expected_python_blocks: 15
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/how-to/create-custom-basis-function.md:
+    status: legacy
+    expected_python_blocks: 4
+    reason: "Narrative snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/how-to/save-and-load-models.md:
+    status: execute
+    profile: full
+    expected_python_blocks: 3
+
+  docs/en/user-guide/how-to/set-specific-lags.md:
+    status: legacy
+    expected_python_blocks: 5
+    reason: "Narrative snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/how-to/simulating-existing-models.md:
+    status: legacy
+    expected_python_blocks: 7
+    reason: "Narrative snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/how-to/use-extended-least-squares.md:
+    status: execute
+    profile: full
+    expected_python_blocks: 3
+
+  docs/en/user-guide/tutorials/NFIR-model-overview.md:
+    status: legacy
+    expected_python_blocks: 5
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/tutorials/PV-forecasting-benchmark.md:
+    status: legacy
+    expected_python_blocks: 6
+    reason: "Benchmark snippets are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/air-passenger-benchmark.md:
+    status: legacy
+    expected_python_blocks: 16
+    reason: "Benchmark snippets are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/aols-overview.md:
+    status: execute
+    profile: full
+    expected_python_blocks: 4
+
+  docs/en/user-guide/tutorials/basis-function-overview.md:
+    status: execute
+    profile: full
+    expected_python_blocks: 4
+
+  docs/en/user-guide/tutorials/chaotic-systems/logistic-map.md:
+    status: execute
+    profile: full
+    expected_python_blocks: 4
+
+  docs/en/user-guide/tutorials/chaotic-systems/lorenz-system.md:
+    status: legacy
+    expected_python_blocks: 9
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/tutorials/coupled-eletric-device.md:
+    status: legacy
+    expected_python_blocks: 9
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/electromechanical-system-identification-entropic-regression.md:
+    status: legacy
+    expected_python_blocks: 7
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/electromechanical-system-identification-metamss.md:
+    status: legacy
+    expected_python_blocks: 11
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/electromechanical-system-identification-overview.md:
+    status: legacy
+    expected_python_blocks: 9
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/f-16-aircraft-n-steps-ahead-prediction.md:
+    status: legacy
+    expected_python_blocks: 11
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/f-16-aircraft.md:
+    status: legacy
+    expected_python_blocks: 10
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/fourier-NARX-overview.md:
+    status: legacy
+    expected_python_blocks: 7
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/tutorials/general-NARX-models.md:
+    status: legacy
+    expected_python_blocks: 11
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/tutorials/importance-of-extended-least-squares.md:
+    status: legacy
+    expected_python_blocks: 7
+    reason: "Narrative snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/tutorials/information-criteria-overview.md:
+    status: legacy
+    expected_python_blocks: 12
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/tutorials/load-forecasting-benchmark.md:
+    status: legacy
+    expected_python_blocks: 7
+    reason: "Benchmark snippets are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/m4-benchmark.md:
+    status: legacy
+    expected_python_blocks: 8
+    reason: "Benchmark snippets are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/model-with-multiple-inputs.md:
+    status: legacy
+    expected_python_blocks: 6
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+  docs/en/user-guide/tutorials/modeling-a-magneto-rheological-damper-device.md:
+    status: legacy
+    expected_python_blocks: 10
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/multiobjective-parameter-estimation-overview.md:
+    status: legacy
+    expected_python_blocks: 42
+    reason: "Long tutorial snippets are tracked by inventory and need incremental conversion before execution."
+
+  docs/en/user-guide/tutorials/parameter-estimation-overview.md:
+    status: execute
+    profile: full
+    expected_python_blocks: 7
+
+  docs/en/user-guide/tutorials/silver-box-system.md:
+    status: legacy
+    expected_python_blocks: 5
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/wiener-hammerstein-system.md:
+    status: legacy
+    expected_python_blocks: 6
+    reason: "External dataset examples are tracked by inventory and need a dedicated slow profile before execution."
+
+  docs/en/user-guide/tutorials/your-first-model.md:
+    status: legacy
+    expected_python_blocks: 17
+    reason: "Tutorial snippets are tracked by inventory and need block-level cleanup before execution."
+
+language_sync:
+  checks:
+    - canonical: docs/en/getting-started/quickstart-guide.md
+      translated: docs/pt/getting-started/quickstart-guide.md
+      python_blocks: [1, 2, 3, 4, 5, 6, 7]
+      allow_string_translation: true
+    - canonical: docs/en/user-guide/how-to/save-and-load-models.md
+      translated: docs/pt/user-guide/how-to/save-and-load-models.md
+      python_blocks: [1, 2, 3]
+      allow_string_translation: true
+    - canonical: docs/en/user-guide/how-to/use-extended-least-squares.md
+      translated: docs/pt/user-guide/how-to/use-extended-least-squares.md
+      python_blocks: [1, 2, 3]
+      allow_string_translation: true
+    - canonical: docs/en/user-guide/tutorials/aols-overview.md
+      translated: docs/pt/user-guide/tutorials/aols-overview.md
+      python_blocks: [1, 2, 3, 4]
+      allow_string_translation: true
+    - canonical: docs/en/user-guide/tutorials/basis-function-overview.md
+      translated: docs/pt/user-guide/tutorials/basis-function-overview.md
+      python_blocks: [1, 2, 3, 4]
+      allow_string_translation: true
+    - canonical: docs/en/user-guide/tutorials/chaotic-systems/logistic-map.md
+      translated: docs/pt/user-guide/tutorials/chaotic-systems/logistic-map.md
+      python_blocks: [1, 2, 3, 4]
+      allow_string_translation: true
+    - canonical: docs/en/user-guide/tutorials/parameter-estimation-overview.md
+      translated: docs/pt/user-guide/tutorials/parameter-estimation-overview.md
+      python_blocks: [1, 2, 3, 4, 5, 6, 7]
+      allow_string_translation: true
